@@ -75,6 +75,7 @@ function build(at){
   if(flip){flip.destroy();} $('wrap').replaceChildren(master.cloneNode(true));
   const s=size();$('wrap').style.width=s.w*s.n+'px';$('wrap').style.height=s.h+'px';
   flip=new St.PageFlip($('book'),{width:s.w,height:s.h,size:'fixed',showCover:true,usePortrait:s.n===1,maxShadowOpacity:.4,flippingTime:750,mobileScrollSupport:false,startPage:at||0,disableFlipByClick:touch,swipeDistance:20});
+  for(const k of ['flipPrev','flipNext']){const f=flip[k].bind(flip);flip[k]=c=>{const s=flip.getSettings(),d=s.disableFlipByClick;s.disableFlipByClick=false;f(c);s.disableFlipByClick=d}}  // the tap setting must not block the buttons or a swipe
   flip.loadFromHTML(document.querySelectorAll('#book .page'));flip.on('flip',upd);flip.on('changeState',e=>{if(e.data!=='read')$('wrap').style.transform=''; else upd()});upd();
 }
 const cur=()=>flip.getCurrentPageIndex();
